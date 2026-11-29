@@ -1,0 +1,948 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Swat Electric Showroom | Next-Gen Electric Scooters</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        swat: {
+                            50: '#ecfdf5',
+                            100: '#d1fae5',
+                            500: '#10b981',
+                            600: '#059669',
+                            700: '#047857',
+                            900: '#064e3b',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans antialiased selection:bg-swat-500 selection:text-white">
+
+    <!-- Toast Notification Container (Replaces alert()) -->
+    <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-3 max-w-sm w-full pointer-events-none px-4 sm:px-0"></div>
+
+    <!-- Navigation Bar -->
+    <header class="sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b border-slate-200 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- Brand Logo -->
+                <a href="#" class="flex items-center gap-3 group">
+                    <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-swat-500 to-teal-700 flex items-center justify-center text-white shadow-lg shadow-swat-500/30 group-hover:scale-105 transition-transform">
+                        <i class="fa-solid fa-bolt text-xl"></i>
+                    </div>
+                    <div>
+                        <span class="text-xl font-extrabold tracking-tight text-slate-900 block leading-none">SWAT ELECTRIC</span>
+                        <span class="text-xs font-semibold tracking-widest text-swat-600 uppercase">Showroom & Mobility</span>
+                    </div>
+                </a>
+
+                <!-- Desktop Navigation -->
+                <nav class="hidden md:flex items-center gap-8">
+                    <a href="#models" class="text-sm font-semibold text-slate-600 hover:text-swat-600 transition-colors">Scooter Models</a>
+                    <a href="#calculator" class="text-sm font-semibold text-slate-600 hover:text-swat-600 transition-colors">Fuel Savings</a>
+                    <a href="#emi" class="text-sm font-semibold text-slate-600 hover:text-swat-600 transition-colors">Easy Installments</a>
+                    <a href="#showroom" class="text-sm font-semibold text-slate-600 hover:text-swat-600 transition-colors">Visit Showroom</a>
+                </nav>
+
+                <!-- Action Buttons -->
+                <div class="hidden md:flex items-center gap-3">
+                    <button onclick="openCompareModal()" class="relative p-3 text-slate-600 hover:text-swat-600 hover:bg-slate-100 rounded-xl transition-colors" title="Compare Scooters">
+                        <i class="fa-solid fa-scale-balanced text-lg"></i>
+                        <span id="compare-badge" class="hidden absolute top-1.5 right-1.5 w-4 h-4 bg-swat-600 text-white text-[10px] font-bold rounded-full flex items-center justify-center">0</span>
+                    </button>
+                    <button onclick="openBookingModal('General Test Ride')" class="bg-slate-900 hover:bg-swat-600 text-white text-sm font-semibold px-5 py-3 rounded-xl shadow-md hover:shadow-lg transition-all flex items-center gap-2">
+                        <span>Book Test Ride</span>
+                        <i class="fa-solid fa-arrow-right text-xs"></i>
+                    </button>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <div class="flex items-center gap-2 md:hidden">
+                    <button onclick="openCompareModal()" class="relative p-3 text-slate-600 hover:bg-slate-100 rounded-xl">
+                        <i class="fa-solid fa-scale-balanced"></i>
+                        <span id="mobile-compare-badge" class="hidden absolute top-1.5 right-1.5 w-4 h-4 bg-swat-600 text-white text-[10px] font-bold rounded-full flex items-center justify-center">0</span>
+                    </button>
+                    <button id="mobile-menu-btn" class="p-3 rounded-xl text-slate-700 hover:bg-slate-100 focus:outline-none">
+                        <i class="fa-solid fa-bars text-xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Dropdown Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-b border-slate-200 px-4 pt-2 pb-6 space-y-2 shadow-xl">
+            <a href="#models" class="mobile-link block px-4 py-3 rounded-xl text-base font-semibold text-slate-700 hover:bg-swat-50 hover:text-swat-600">Scooter Models</a>
+            <a href="#calculator" class="mobile-link block px-4 py-3 rounded-xl text-base font-semibold text-slate-700 hover:bg-swat-50 hover:text-swat-600">Fuel Savings Calculator</a>
+            <a href="#emi" class="mobile-link block px-4 py-3 rounded-xl text-base font-semibold text-slate-700 hover:bg-swat-50 hover:text-swat-600">Easy Installments (EMI)</a>
+            <a href="#showroom" class="mobile-link block px-4 py-3 rounded-xl text-base font-semibold text-slate-700 hover:bg-swat-50 hover:text-swat-600">Visit Swat Showroom</a>
+            <div class="pt-2">
+                <button onclick="openBookingModal('General Test Ride')" class="w-full bg-swat-600 text-white font-semibold py-3.5 rounded-xl shadow-md">
+                    Book a Free Test Ride
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="relative overflow-hidden bg-gradient-to-b from-slate-900 via-slate-800 to-slate-900 text-white py-16 sm:py-24">
+        <!-- Decorative Background Glow -->
+        <div class="absolute top-0 left-1/2 -translate-x-1/2 w-[800px] h-[400px] bg-swat-500/20 blur-[120px] rounded-full pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                <!-- Hero Text -->
+                <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
+                    <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-swat-500/10 border border-swat-500/30 text-swat-400 text-xs sm:text-sm font-semibold">
+                        <span class="w-2 h-2 rounded-full bg-swat-400 animate-ping"></span>
+                        <span>Mingora & Swat's #1 Authorized EV Hub</span>
+                    </div>
+                    <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-tight">
+                        Conquer Every Road in <span class="text-transparent bg-clip-text bg-gradient-to-r from-swat-400 to-teal-300">Swat Valley</span> Silently.
+                    </h1>
+                    <p class="text-slate-300 text-base sm:text-lg max-w-2xl mx-auto lg:mx-0 leading-relaxed">
+                        Say goodbye to rising petrol costs. Experience high-torque hill-climbing electric scooters built for Swat's terrain with Graphene & Lithium batteries, 3-year warranty, and zero emissions.
+                    </p>
+                    <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-2">
+                        <a href="#models" class="w-full sm:w-auto px-8 py-4 rounded-xl bg-swat-500 hover:bg-swat-600 text-slate-950 font-bold text-base shadow-lg shadow-swat-500/25 transition-all text-center">
+                            Explore Scooters
+                        </a>
+                        <button onclick="openBookingModal('VIP Showroom Visit')" class="w-full sm:w-auto px-8 py-4 rounded-xl bg-white/10 hover:bg-white/20 backdrop-blur-sm border border-white/15 text-white font-semibold text-base transition-all flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-calendar-check text-swat-400"></i>
+                            <span>Schedule Test Ride</span>
+                        </button>
+                    </div>
+
+                    <!-- Trust Metrics -->
+                    <div class="grid grid-cols-3 gap-4 pt-6 border-t border-slate-700/80 max-w-lg mx-auto lg:mx-0">
+                        <div>
+                            <p class="text-2xl sm:text-3xl font-extrabold text-white">120<span class="text-swat-400 text-lg">km</span></p>
+                            <p class="text-xs text-slate-400 mt-1">Max Single Charge</p>
+                        </div>
+                        <div>
+                            <p class="text-2xl sm:text-3xl font-extrabold text-white">Rs. 35</p>
+                            <p class="text-xs text-slate-400 mt-1">Full Charge Cost</p>
+                        </div>
+                        <div>
+                            <p class="text-2xl sm:text-3xl font-extrabold text-white">100%</p>
+                            <p class="text-xs text-slate-400 mt-1">Hill Climb Torque</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Interactive Hero Showcase Card -->
+                <div class="lg:col-span-5">
+                    <div class="bg-slate-800/80 backdrop-blur-md border border-slate-700 rounded-3xl p-6 shadow-2xl relative">
+                        <div class="flex justify-between items-center mb-4">
+                            <span class="px-3 py-1 rounded-lg bg-swat-500/20 text-swat-400 text-xs font-bold uppercase tracking-wider">Flagship 2026</span>
+                            <span class="text-xs text-slate-400"><i class="fa-solid fa-shield-halved text-swat-400 mr-1"></i>36-Month Warranty</span>
+                        </div>
+                        
+                        <!-- Dynamic SVG Scooter Illustration that changes color -->
+                        <div class="relative h-56 sm:h-64 rounded-2xl bg-gradient-to-tr from-slate-900 to-slate-800 flex items-center justify-center p-4 overflow-hidden border border-slate-700/50">
+                            <svg id="hero-scooter-svg" viewBox="0 0 400 240" class="w-full h-full drop-shadow-2xl transition-all duration-500">
+                                <!-- Ground Shadow -->
+                                <ellipse cx="200" cy="210" rx="140" ry="12" fill="rgba(0,0,0,0.45)" />
+                                <!-- Rear Wheel -->
+                                <circle cx="95" cy="175" r="35" fill="#1e293b" stroke="#0f172a" stroke-width="8"/>
+                                <circle cx="95" cy="175" r="18" fill="#64748b"/>
+                                <circle cx="95" cy="175" r="8" fill="#10b981"/>
+                                <!-- Front Wheel -->
+                                <circle cx="305" cy="175" r="35" fill="#1e293b" stroke="#0f172a" stroke-width="8"/>
+                                <circle cx="305" cy="175" r="18" fill="#64748b"/>
+                                <circle cx="305" cy="175" r="8" fill="#10b981"/>
+                                <!-- Front Fork -->
+                                <path d="M275 80 L305 175" stroke="#94a3b8" stroke-width="8" stroke-linecap="round"/>
+                                <!-- Floorboard -->
+                                <path d="M125 175 L245 175 L265 145 L145 145 Z" fill="#334155"/>
+                                <!-- Main Body Shell (Color Dynamic) -->
+                                <path id="scooter-body-color" d="M65 135 C75 105, 130 100, 165 110 L175 145 L245 145 L265 85 C275 75, 290 85, 285 105 L265 165 L125 165 C90 165, 60 155, 65 135 Z" fill="#10b981" class="transition-colors duration-300"/>
+                                <!-- Seat -->
+                                <path d="M80 108 C100 95, 145 95, 165 108 L155 116 L85 116 Z" fill="#0f172a"/>
+                                <!-- Headlight & Handlebar -->
+                                <path d="M262 72 L288 72 L282 88 L265 88 Z" fill="#1e293b"/>
+                                <circle cx="288" cy="80" r="6" fill="#fef08a"/>
+                                <!-- Headlight Beam -->
+                                <polygon points="294,76 370,55 370,105 294,84" fill="url(#beamGrad)" opacity="0.5"/>
+                                <defs>
+                                    <linearGradient id="beamGrad" x1="0" y1="0" x2="1" y2="0">
+                                        <stop offset="0%" stop-color="#fef08a" stop-opacity="0.8"/>
+                                        <stop offset="100%" stop-color="#fef08a" stop-opacity="0"/>
+                                    </linearGradient>
+                                </defs>
+                            </svg>
+                        </div>
+
+                        <!-- Interactive Color Customizer -->
+                        <div class="mt-5 flex flex-wrap items-center justify-between gap-4">
+                            <div>
+                                <h3 class="font-bold text-lg text-white">Swat Falcon Pro X</h3>
+                                <p class="text-xs text-slate-400">Tap a color to preview finish</p>
+                            </div>
+                            <div class="flex items-center gap-2.5" id="color-swatches">
+                                <button onclick="changeScooterColor('#10b981', 'Emerald Valley')" class="w-8 h-8 rounded-full bg-emerald-500 ring-2 ring-white ring-offset-2 ring-offset-slate-800 transition-transform hover:scale-110" title="Emerald Valley"></button>
+                                <button onclick="changeScooterColor('#3b82f6', 'Kalam Glacier Blue')" class="w-8 h-8 rounded-full bg-blue-500 transition-transform hover:scale-110" title="Kalam Glacier Blue"></button>
+                                <button onclick="changeScooterColor('#ef4444', 'Crimson Sport')" class="w-8 h-8 rounded-full bg-red-500 transition-transform hover:scale-110" title="Crimson Sport"></button>
+                                <button onclick="changeScooterColor('#f8fafc', 'Malam Jabba Snow')" class="w-8 h-8 rounded-full bg-slate-100 transition-transform hover:scale-110" title="Malam Jabba Snow"></button>
+                            </div>
+                        </div>
+                        <div class="mt-4 pt-4 border-t border-slate-700/80 flex items-center justify-between text-sm">
+                            <span class="text-slate-300">Selected Finish: <strong id="selected-color-name" class="text-swat-400">Emerald Valley</strong></span>
+                            <span class="font-bold text-white">PKR 245,000</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Scooter Catalog & Interactive Filter Section -->
+    <section id="models" class="py-16 sm:py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+            <div>
+                <span class="text-swat-600 font-bold text-sm uppercase tracking-wider">2026 Lineup</span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 mt-1">Explore Our Electric Scooters</h2>
+                <p class="text-slate-600 mt-2 max-w-xl">Filter by range, usage, or budget. Select up to 3 models to compare side-by-side.</p>
+            </div>
+
+            <!-- Filter Pills -->
+            <div class="flex flex-wrap gap-2" id="filter-buttons">
+                <button onclick="filterModels('all', this)" class="filter-btn active px-4 py-2.5 rounded-xl text-sm font-semibold bg-slate-900 text-white shadow-sm transition-all">All Models</button>
+                <button onclick="filterModels('commuter', this)" class="filter-btn px-4 py-2.5 rounded-xl text-sm font-semibold bg-white text-slate-700 border border-slate-200 hover:border-swat-500 transition-all">City Commuter</button>
+                <button onclick="filterModels('hill', this)" class="filter-btn px-4 py-2.5 rounded-xl text-sm font-semibold bg-white text-slate-700 border border-slate-200 hover:border-swat-500 transition-all">Hill & Long Range</button>
+                <button onclick="filterModels('budget', this)" class="filter-btn px-4 py-2.5 rounded-xl text-sm font-semibold bg-white text-slate-700 border border-slate-200 hover:border-swat-500 transition-all">Under PKR 200k</button>
+            </div>
+        </div>
+
+        <!-- Dynamic Scooter Grid -->
+        <div id="scooter-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            <!-- Cards injected via JavaScript -->
+        </div>
+    </section>
+
+    <!-- Interactive Tools Section: Fuel Savings & EMI Calculator -->
+    <section id="calculator" class="py-16 sm:py-24 bg-slate-100 border-y border-slate-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-14">
+                <span class="text-swat-600 font-bold text-sm uppercase tracking-wider">Smart Ownership</span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 mt-1">Calculate Your Savings & Monthly Plan</h2>
+                <p class="text-slate-600 mt-2">See how much money you save every year by switching from a petrol bike to Swat Electric.</p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                <!-- Fuel Savings Calculator -->
+                <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-sm border border-slate-200">
+                    <div class="flex items-center gap-3 mb-6">
+                        <div class="w-12 h-12 rounded-2xl bg-swat-100 text-swat-600 flex items-center justify-center text-xl">
+                            <i class="fa-solid fa-gas-pump"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-bold text-slate-900">Petrol vs. Electric Savings</h3>
+                            <p class="text-sm text-slate-500">Adjust your daily travel distance</p>
+                        </div>
+                    </div>
+
+                    <div class="space-y-6">
+                        <div>
+                            <div class="flex justify-between text-sm font-semibold mb-2">
+                                <span class="text-slate-700">Daily Travel Distance</span>
+                                <span class="text-swat-600 font-bold text-base"><span id="daily-km-val">40</span> km / day</span>
+                            </div>
+                            <input type="range" id="daily-km-slider" min="10" max="120" value="40" step="5" class="w-full h-2.5 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-swat-600">
+                            <div class="flex justify-between text-xs text-slate-400 mt-1">
+                                <span>10 km</span>
+                                <span>60 km</span>
+                                <span>120 km</span>
+                            </div>
+                        </div>
+
+                        <div>
+                            <div class="flex justify-between text-sm font-semibold mb-2">
+                                <span class="text-slate-700">Current Petrol Price (PKR/Liter)</span>
+                                <span class="text-slate-900 font-bold text-base">Rs. <span id="petrol-price-val">265</span></span>
+                            </div>
+                            <input type="range" id="petrol-price-slider" min="220" max="350" value="265" step="5" class="w-full h-2.5 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-slate-800">
+                        </div>
+
+                        <!-- Results Box -->
+                        <div class="bg-gradient-to-br from-swat-600 to-teal-700 rounded-2xl p-6 text-white shadow-lg">
+                            <div class="grid grid-cols-2 gap-4 pb-4 border-b border-white/20">
+                                <div>
+                                    <p class="text-xs text-swat-100 uppercase font-semibold">Monthly Savings</p>
+                                    <p class="text-2xl sm:text-3xl font-extrabold mt-1">Rs. <span id="monthly-savings">7,350</span></p>
+                                </div>
+                                <div>
+                                    <p class="text-xs text-swat-100 uppercase font-semibold">Yearly Savings</p>
+                                    <p class="text-2xl sm:text-3xl font-extrabold mt-1">Rs. <span id="yearly-savings">88,200</span></p>
+                                </div>
+                            </div>
+                            <p class="text-xs text-swat-100 mt-3 flex items-center gap-2">
+                                <i class="fa-solid fa-circle-info"></i>
+                                <span>Your scooter pays for itself in roughly <strong id="payback-months" class="text-white">28 months</strong> of fuel savings!</span>
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Easy Installment (EMI) Estimator -->
+                <div id="emi" class="bg-white rounded-3xl p-6 sm:p-8 shadow-sm border border-slate-200">
+                    <div class="flex items-center gap-3 mb-6">
+                        <div class="w-12 h-12 rounded-2xl bg-blue-100 text-blue-600 flex items-center justify-center text-xl">
+                            <i class="fa-solid fa-calculator"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-bold text-slate-900">Easy Installment Planner</h3>
+                            <p class="text-sm text-slate-500">0% Markup plans available for Swat residents</p>
+                        </div>
+                    </div>
+
+                    <div class="space-y-5">
+                        <div>
+                            <label class="block text-sm font-semibold text-slate-700 mb-2">Select Scooter Model</label>
+                            <select id="emi-model-select" class="w-full p-3.5 rounded-xl border border-slate-300 bg-slate-50 font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-swat-500">
+                                <!-- Options populated by JS -->
+                            </select>
+                        </div>
+
+                        <div>
+                            <div class="flex justify-between text-sm font-semibold mb-2">
+                                <span class="text-slate-700">Down Payment (<span id="downpayment-pct">30</span>%)</span>
+                                <span class="text-slate-900 font-bold">Rs. <span id="downpayment-amount">73,500</span></span>
+                            </div>
+                            <input type="range" id="downpayment-slider" min="20" max="70" value="30" step="5" class="w-full h-2.5 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-blue-600">
+                        </div>
+
+                        <div>
+                            <label class="block text-sm font-semibold text-slate-700 mb-2">Installment Duration</label>
+                            <div class="grid grid-cols-3 gap-3" id="tenure-buttons">
+                                <button type="button" onclick="setTenure(6, this)" class="tenure-btn py-2.5 rounded-xl border border-slate-200 font-semibold text-sm hover:border-blue-500 transition-all">6 Months</button>
+                                <button type="button" onclick="setTenure(12, this)" class="tenure-btn active py-2.5 rounded-xl bg-blue-600 text-white font-semibold text-sm shadow-sm transition-all">12 Months</button>
+                                <button type="button" onclick="setTenure(18, this)" class="tenure-btn py-2.5 rounded-xl border border-slate-200 font-semibold text-sm hover:border-blue-500 transition-all">18 Months</button>
+                            </div>
+                        </div>
+
+                        <!-- EMI Output -->
+                        <div class="bg-slate-900 rounded-2xl p-6 text-white flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+                            <div>
+                                <p class="text-xs text-slate-400 uppercase font-semibold">Estimated Monthly Installment</p>
+                                <p class="text-3xl font-extrabold text-white mt-1">Rs. <span id="monthly-emi">14,292</span><span class="text-sm font-normal text-slate-400"> /mo</span></p>
+                            </div>
+                            <button onclick="openBookingModal('Installment Inquiry')" class="w-full sm:w-auto px-5 py-3 rounded-xl bg-swat-500 hover:bg-swat-600 text-slate-950 font-bold text-sm transition-colors">
+                                Apply Now
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Showroom Location, Features & Contact Section -->
+    <section id="showroom" class="py-16 sm:py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+            <!-- Showroom Details -->
+            <div class="lg:col-span-6 space-y-6">
+                <span class="text-swat-600 font-bold text-sm uppercase tracking-wider">Visit Us Today</span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900">Swat Electric Flagship Showroom</h2>
+                <p class="text-slate-600 leading-relaxed">
+                    Experience our full lineup in person at our Mingora showroom. We offer on-the-spot test rides, certified lithium & graphene battery diagnostics, genuine spare parts, and fast-charging station access.
+                </p>
+
+                <div class="space-y-4 pt-2">
+                    <div class="flex items-start gap-4 p-4 rounded-2xl bg-white border border-slate-200 shadow-sm">
+                        <div class="w-10 h-10 rounded-xl bg-swat-100 text-swat-600 flex items-center justify-center shrink-0 mt-0.5">
+                            <i class="fa-solid fa-location-dot"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-slate-900">Main GT Road, Rahimabad, Mingora, Swat</h4>
+                            <p class="text-sm text-slate-500 mt-0.5">Opposite Swat Motorway Toll Plaza Link, Khyber Pakhtunkhwa</p>
+                        </div>
+                    </div>
+
+                    <div class="flex items-start gap-4 p-4 rounded-2xl bg-white border border-slate-200 shadow-sm">
+                        <div class="w-10 h-10 rounded-xl bg-swat-100 text-swat-600 flex items-center justify-center shrink-0 mt-0.5">
+                            <i class="fa-solid fa-clock"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-slate-900">Showroom & Service Hours</h4>
+                            <p class="text-sm text-slate-500 mt-0.5">Saturday – Thursday: 9:30 AM – 8:00 PM (Friday Closed 1–3 PM)</p>
+                        </div>
+                    </div>
+
+                    <div class="flex items-start gap-4 p-4 rounded-2xl bg-white border border-slate-200 shadow-sm">
+                        <div class="w-10 h-10 rounded-xl bg-swat-100 text-swat-600 flex items-center justify-center shrink-0 mt-0.5">
+                            <i class="fa-solid fa-phone-volume"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-slate-900">Direct Sales & Service Helpline</h4>
+                            <p class="text-sm text-slate-500 mt-0.5">+92 345 900 7860 | +92 946 721 440</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Interactive Quick Inquiry / Service Card -->
+            <div class="lg:col-span-6">
+                <div class="bg-slate-900 text-white rounded-3xl p-6 sm:p-10 shadow-xl">
+                    <h3 class="text-2xl font-bold mb-2">Request a Callback or Quote</h3>
+                    <p class="text-slate-400 text-sm mb-6">Have questions about battery warranty, registration, or trade-in of your old petrol bike? Send us a quick message.</p>
+                    
+                    <form id="quick-inquiry-form" class="space-y-4">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-xs font-semibold uppercase text-slate-400 mb-1.5">Your Name</label>
+                                <input type="text" required placeholder="e.g. Tariq Khan" class="w-full px-4 py-3 rounded-xl bg-slate-800 border border-slate-700 text-white placeholder-slate-500 focus:outline-none focus:border-swat-500">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold uppercase text-slate-400 mb-1.5">Phone / WhatsApp</label>
+                                <input type="tel" required placeholder="03XX-XXXXXXX" class="w-full px-4 py-3 rounded-xl bg-slate-800 border border-slate-700 text-white placeholder-slate-500 focus:outline-none focus:border-swat-500">
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold uppercase text-slate-400 mb-1.5">Inquiry Type</label>
+                            <select class="w-full px-4 py-3 rounded-xl bg-slate-800 border border-slate-700 text-white focus:outline-none focus:border-swat-500">
+                                <option>New Scooter Price & Availability</option>
+                                <option>Old Petrol Bike Exchange / Trade-in</option>
+                                <option>Installment Plan Details</option>
+                                <option>Battery Warranty & Service Center</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold uppercase text-slate-400 mb-1.5">Message (Optional)</label>
+                            <textarea rows="3" placeholder="Tell us which model you're interested in..." class="w-full px-4 py-3 rounded-xl bg-slate-800 border border-slate-700 text-white placeholder-slate-500 focus:outline-none focus:border-swat-500"></textarea>
+                        </div>
+                        <button type="submit" class="w-full py-4 rounded-xl bg-swat-500 hover:bg-swat-600 text-slate-950 font-bold text-base shadow-lg transition-all">
+                            Send Inquiry to Showroom
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-slate-950 text-slate-400 py-12 border-t border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-6">
+            <div class="flex items-center gap-3">
+                <div class="w-9 h-9 rounded-lg bg-swat-600 flex items-center justify-center text-white">
+                    <i class="fa-solid fa-bolt"></i>
+                </div>
+                <span class="text-white font-bold text-lg">Swat Electric Showroom</span>
+            </div>
+            <p class="text-sm text-center sm:text-left">© 2026 Swat Electric Mobility (Pvt) Ltd. Mingora, Swat. All rights reserved.</p>
+            <div class="flex gap-4">
+                <a href="#models" class="hover:text-white transition-colors">Models</a>
+                <a href="#calculator" class="hover:text-white transition-colors">Savings</a>
+                <a href="#showroom" class="hover:text-white transition-colors">Contact</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Test Ride & Reservation Modal -->
+    <div id="booking-modal" class="hidden fixed inset-0 z-50 bg-slate-950/70 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-8 shadow-2xl relative animate-[fadeIn_0.2s_ease-out]">
+            <button onclick="closeBookingModal()" class="absolute top-5 right-5 w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center transition-colors">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            
+            <div class="w-12 h-12 rounded-2xl bg-swat-100 text-swat-600 flex items-center justify-center text-xl mb-4">
+                <i class="fa-solid fa-motorcycle"></i>
+            </div>
+            <h3 class="text-2xl font-extrabold text-slate-900">Book Your Ride</h3>
+            <p class="text-sm text-slate-500 mt-1">Reserve a free test ride or lock your price at Swat Electric Showroom.</p>
+
+            <form id="modal-booking-form" class="space-y-4 mt-6">
+                <div>
+                    <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Selected Model</label>
+                    <input type="text" id="booking-model-input" readonly class="w-full px-4 py-3 rounded-xl bg-swat-50 border border-swat-200 text-swat-900 font-bold">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Full Name</label>
+                    <input type="text" id="booking-name" required placeholder="Enter your full name" class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:outline-none focus:border-swat-500">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Mobile Number</label>
+                    <input type="tel" id="booking-phone" required placeholder="03XX-XXXXXXX" class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:outline-none focus:border-swat-500">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Preferred Date</label>
+                    <input type="date" id="booking-date" required class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:outline-none focus:border-swat-500">
+                </div>
+                <button type="submit" class="w-full py-3.5 rounded-xl bg-swat-600 hover:bg-swat-700 text-white font-bold shadow-lg transition-all mt-2">
+                    Confirm Booking
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Side-by-Side Comparison Modal -->
+    <div id="compare-modal" class="hidden fixed inset-0 z-50 bg-slate-950/70 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-4xl w-full p-6 sm:p-8 shadow-2xl relative max-h-[90vh] overflow-y-auto">
+            <div class="flex items-center justify-between pb-4 border-b border-slate-200">
+                <div>
+                    <h3 class="text-2xl font-extrabold text-slate-900">Compare Scooters</h3>
+                    <p class="text-sm text-slate-500">Side-by-side technical specifications</p>
+                </div>
+                <button onclick="closeCompareModal()" class="w-10 h-10 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-700 flex items-center justify-center">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <div id="compare-content" class="mt-6">
+                <!-- Populated dynamically -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Application Logic -->
+    <script>
+        // 1. Scooter Catalog Data
+        const scooters = [
+            {
+                id: 'falcon-pro',
+                name: 'Swat Falcon Pro X',
+                tagline: 'Best for Malam Jabba & Hill Climbs',
+                category: 'hill',
+                price: 245000,
+                range: '120 km',
+                topSpeed: '75 km/h',
+                battery: '72V 38Ah Lithium-Ion',
+                motor: '2000W High-Torque Hub',
+                chargeTime: '3.5 Hours',
+                accent: '#10b981',
+                badge: 'Bestseller'
+            },
+            {
+                id: 'mingora-lite',
+                name: 'Swat City Lite 2026',
+                tagline: 'Ideal Daily Mingora Commuter',
+                category: 'budget',
+                price: 168000,
+                range: '85 km',
+                topSpeed: '55 km/h',
+                battery: '60V 26Ah Graphene',
+                motor: '1200W Brushless DC',
+                chargeTime: '5 Hours',
+                accent: '#3b82f6',
+                badge: 'Best Value'
+            },
+            {
+                id: 'kalam-cruiser',
+                name: 'Kalam Cruiser Max',
+                tagline: 'Dual-Battery Long Distance Touring',
+                category: 'hill',
+                price: 295000,
+                range: '155 km',
+                topSpeed: '85 km/h',
+                battery: '72V 50Ah Dual Lithium',
+                motor: '2500W Peak Performance',
+                chargeTime: '4 Hours',
+                accent: '#f59e0b',
+                badge: 'Long Range'
+            },
+            {
+                id: 'bahrain-glide',
+                name: 'Bahrain Glide S',
+                tagline: 'Stylish & Lightweight Urban Ride',
+                category: 'commuter',
+                price: 192000,
+                range: '95 km',
+                topSpeed: '60 km/h',
+                battery: '60V 32Ah Graphene',
+                motor: '1500W Silent Drive',
+                chargeTime: '4.5 Hours',
+                accent: '#8b5cf6',
+                badge: 'Student Choice'
+            },
+            {
+                id: 'fizagat-spark',
+                name: 'Fizagat Spark Eco',
+                tagline: 'Ultra-Affordable Everyday Mobility',
+                category: 'budget',
+                price: 149000,
+                range: '70 km',
+                topSpeed: '50 km/h',
+                battery: '48V 28Ah Graphene',
+                motor: '1000W Efficiency Hub',
+                chargeTime: '5.5 Hours',
+                accent: '#ec4899',
+                badge: 'Lowest Price'
+            },
+            {
+                id: 'madyan-gt',
+                name: 'Madyan GT Sport',
+                tagline: 'Smart App, Reverse Gear & Cruise Control',
+                category: 'commuter',
+                price: 225000,
+                range: '110 km',
+                topSpeed: '70 km/h',
+                battery: '72V 32Ah Lithium-Ion',
+                motor: '1800W Sport Hub',
+                chargeTime: '3.5 Hours',
+                accent: '#06b6d4',
+                badge: 'Smart Tech'
+            }
+        ];
+
+        let compareList = [];
+        let selectedTenure = 12;
+
+        // 2. Render Scooter Cards
+        function renderScooters(filter = 'all') {
+            const grid = document.getElementById('scooter-grid');
+            grid.innerHTML = '';
+
+            const filtered = scooters.filter(s => {
+                if (filter === 'all') return true;
+                if (filter === 'budget') return s.price < 200000;
+                return s.category === filter;
+            });
+
+            filtered.forEach(scooter => {
+                const isCompared = compareList.includes(scooter.id);
+                const card = document.createElement('div');
+                card.className = 'bg-white rounded-3xl border border-slate-200 overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col justify-between group';
+                card.innerHTML = `
+                    <div>
+                        <!-- Card Header Graphic -->
+                        <div class="relative h-48 bg-slate-900 p-5 flex items-center justify-center overflow-hidden">
+                            <span class="absolute top-4 left-4 px-3 py-1 rounded-full text-xs font-bold bg-white/10 backdrop-blur-md text-white border border-white/15">
+                                ${scooter.badge}
+                            </span>
+                            <button onclick="toggleCompare('${scooter.id}')" class="absolute top-4 right-4 px-3 py-1.5 rounded-xl text-xs font-semibold transition-all flex items-center gap-1.5 ${isCompared ? 'bg-swat-500 text-slate-950' : 'bg-white/10 text-white hover:bg-white/20'}">
+                                <i class="fa-solid ${isCompared ? 'fa-check' : 'fa-plus'}"></i>
+                                <span>${isCompared ? 'Added' : 'Compare'}</span>
+                            </button>
+                            <!-- Vector Scooter Graphic -->
+                            <svg viewBox="0 0 320 180" class="w-56 h-36 group-hover:scale-105 transition-transform duration-300">
+                                <ellipse cx="160" cy="158" rx="110" ry="9" fill="rgba(0,0,0,0.4)" />
+                                <circle cx="75" cy="130" r="26" fill="#1e293b" stroke="#0f172a" stroke-width="6"/>
+                                <circle cx="75" cy="130" r="10" fill="${scooter.accent}"/>
+                                <circle cx="245" cy="130" r="26" fill="#1e293b" stroke="#0f172a" stroke-width="6"/>
+                                <circle cx="245" cy="130" r="10" fill="${scooter.accent}"/>
+                                <path d="M220 55 L245 130" stroke="#94a3b8" stroke-width="6" stroke-linecap="round"/>
+                                <path d="M50 100 C60 75, 105 72, 130 80 L140 108 L195 108 L212 60 C220 52, 232 60, 228 75 L212 122 L100 122 C70 122, 48 114, 50 100 Z" fill="${scooter.accent}"/>
+                                <path d="M62 78 C80 68, 115 68, 130 78 L122 85 L68 85 Z" fill="#0f172a"/>
+                                <circle cx="230" cy="56" r="5" fill="#fef08a"/>
+                            </svg>
+                        </div>
+
+                        <!-- Card Content -->
+                        <div class="p-6">
+                            <div class="flex justify-between items-start gap-2">
+                                <div>
+                                    <h3 class="text-xl font-extrabold text-slate-900">${scooter.name}</h3>
+                                    <p class="text-xs font-medium text-slate-500 mt-0.5">${scooter.tagline}</p>
+                                </div>
+                            </div>
+
+                            <!-- Key Specs Grid -->
+                            <div class="grid grid-cols-3 gap-2 my-5 p-3 rounded-2xl bg-slate-50 border border-slate-100 text-center">
+                                <div>
+                                    <p class="text-[11px] text-slate-400 uppercase font-semibold">Range</p>
+                                    <p class="text-sm font-extrabold text-slate-800 mt-0.5">${scooter.range}</p>
+                                </div>
+                                <div class="border-x border-slate-200">
+                                    <p class="text-[11px] text-slate-400 uppercase font-semibold">Top Speed</p>
+                                    <p class="text-sm font-extrabold text-slate-800 mt-0.5">${scooter.topSpeed}</p>
+                                </div>
+                                <div>
+                                    <p class="text-[11px] text-slate-400 uppercase font-semibold">Charging</p>
+                                    <p class="text-sm font-extrabold text-slate-800 mt-0.5">${scooter.chargeTime}</p>
+                                </div>
+                            </div>
+
+                            <div class="space-y-1.5 text-xs text-slate-600">
+                                <p><i class="fa-solid fa-car-battery text-swat-600 w-5"></i> <strong>Battery:</strong> ${scooter.battery}</p>
+                                <p><i class="fa-solid fa-gears text-swat-600 w-5"></i> <strong>Motor:</strong> ${scooter.motor}</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Card Footer -->
+                    <div class="px-6 pb-6 pt-3 border-t border-slate-100 flex items-center justify-between gap-3">
+                        <div>
+                            <span class="text-[11px] text-slate-400 block uppercase font-semibold">Cash Price</span>
+                            <span class="text-lg font-extrabold text-slate-900">PKR ${scooter.price.toLocaleString()}</span>
+                        </div>
+                        <button onclick="openBookingModal('${scooter.name}')" class="px-4 py-3 rounded-xl bg-slate-900 hover:bg-swat-600 text-white text-xs font-bold transition-colors shadow-sm">
+                            Book Test Ride
+                        </button>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        // 3. Filter Models Handler
+        function filterModels(category, btn) {
+            document.querySelectorAll('.filter-btn').forEach(b => {
+                b.classList.remove('bg-slate-900', 'text-white');
+                b.classList.add('bg-white', 'text-slate-700');
+            });
+            btn.classList.remove('bg-white', 'text-slate-700');
+            btn.classList.add('bg-slate-900', 'text-white');
+            renderScooters(category);
+        }
+
+        // 4. Hero Color Customizer
+        function changeScooterColor(hex, name) {
+            document.getElementById('scooter-body-color').setAttribute('fill', hex);
+            document.getElementById('selected-color-name').textContent = name;
+            showToast(`Previewing ${name} finish`, 'info');
+        }
+
+        // 5. Fuel Savings Calculator
+        const dailyKmSlider = document.getElementById('daily-km-slider');
+        const petrolPriceSlider = document.getElementById('petrol-price-slider');
+
+        function updateSavings() {
+            const km = parseInt(dailyKmSlider.value);
+            const petrolPrice = parseInt(petrolPriceSlider.value);
+            
+            document.getElementById('daily-km-val').textContent = km;
+            document.getElementById('petrol-price-val').textContent = petrolPrice;
+
+            // Petrol bike avg: 45 km/L | Electric scooter avg: Rs 0.45 per km
+            const monthlyKm = km * 30;
+            const monthlyPetrolCost = (monthlyKm / 45) * petrolPrice;
+            const monthlyElectricCost = monthlyKm * 0.45;
+            const monthlySaved = Math.round(monthlyPetrolCost - monthlyElectricCost);
+            const yearlySaved = monthlySaved * 12;
+            const payback = Math.max(8, Math.round(210000 / monthlySaved));
+
+            document.getElementById('monthly-savings').textContent = monthlySaved.toLocaleString();
+            document.getElementById('yearly-savings').textContent = yearlySaved.toLocaleString();
+            document.getElementById('payback-months').textContent = `${payback} months`;
+        }
+
+        dailyKmSlider.addEventListener('input', updateSavings);
+        petrolPriceSlider.addEventListener('input', updateSavings);
+
+        // 6. EMI / Installment Calculator
+        const emiSelect = document.getElementById('emi-model-select');
+        const downpaymentSlider = document.getElementById('downpayment-slider');
+
+        function populateEmiSelect() {
+            scooters.forEach(s => {
+                const opt = document.createElement('option');
+                opt.value = s.price;
+                opt.textContent = `${s.name} — PKR ${s.price.toLocaleString()}`;
+                emiSelect.appendChild(opt);
+            });
+        }
+
+        function setTenure(months, btn) {
+            selectedTenure = months;
+            document.querySelectorAll('.tenure-btn').forEach(b => {
+                b.classList.remove('bg-blue-600', 'text-white', 'active');
+                b.classList.add('border', 'border-slate-200');
+            });
+            btn.classList.remove('border', 'border-slate-200');
+            btn.classList.add('bg-blue-600', 'text-white', 'active');
+            updateEmi();
+        }
+
+        function updateEmi() {
+            const price = parseInt(emiSelect.value);
+            const downPct = parseInt(downpaymentSlider.value);
+            const downAmount = Math.round((price * downPct) / 100);
+            const remaining = price - downAmount;
+            const monthly = Math.round(remaining / selectedTenure);
+
+            document.getElementById('downpayment-pct').textContent = downPct;
+            document.getElementById('downpayment-amount').textContent = downAmount.toLocaleString();
+            document.getElementById('monthly-emi').textContent = monthly.toLocaleString();
+        }
+
+        emiSelect.addEventListener('change', updateEmi);
+        downpaymentSlider.addEventListener('input', updateEmi);
+
+        // 7. Side-by-Side Comparison System
+        function toggleCompare(id) {
+            const index = compareList.indexOf(id);
+            if (index > -1) {
+                compareList.splice(index, 1);
+                showToast('Removed from comparison list', 'info');
+            } else {
+                if (compareList.length >= 3) {
+                    showToast('You can compare up to 3 scooters at once', 'error');
+                    return;
+                }
+                compareList.push(id);
+                showToast('Added to comparison! Click scale icon in header to view.', 'success');
+            }
+            updateCompareBadges();
+            // Re-render current active filter
+            const activeBtn = document.querySelector('.filter-btn.bg-slate-900');
+            const filterType = activeBtn ? activeBtn.getAttribute('onclick').match(/'([^']+)'/)[1] : 'all';
+            renderScooters(filterType);
+        }
+
+        function updateCompareBadges() {
+            const count = compareList.length;
+            ['compare-badge', 'mobile-compare-badge'].forEach(id => {
+                const el = document.getElementById(id);
+                el.textContent = count;
+                el.classList.toggle('hidden', count === 0);
+            });
+        }
+
+        function openCompareModal() {
+            const modal = document.getElementById('compare-modal');
+            const content = document.getElementById('compare-content');
+            modal.classList.remove('hidden');
+
+            if (compareList.length === 0) {
+                content.innerHTML = `
+                    <div class="text-center py-12">
+                        <i class="fa-solid fa-scale-balanced text-4xl text-slate-300 mb-3"></i>
+                        <p class="text-slate-600 font-semibold">No scooters selected for comparison yet.</p>
+                        <p class="text-sm text-slate-400 mt-1">Click "+ Compare" on any scooter card to compare specs side-by-side.</p>
+                    </div>
+                `;
+                return;
+            }
+
+            const selectedModels = scooters.filter(s => compareList.includes(s.id));
+            content.innerHTML = `
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left border-collapse">
+                        <thead>
+                            <tr class="border-b border-slate-200">
+                                <th class="py-3 px-4 text-xs uppercase text-slate-400 font-bold">Feature</th>
+                                ${selectedModels.map(m => `<th class="py-3 px-4 font-extrabold text-slate-900">${m.name}</th>`).join('')}
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-slate-100 text-sm">
+                            <tr>
+                                <td class="py-3 px-4 font-semibold text-slate-500">Cash Price</td>
+                                ${selectedModels.map(m => `<td class="py-3 px-4 font-bold text-swat-600">PKR ${m.price.toLocaleString()}</td>`).join('')}
+                            </tr>
+                            <tr>
+                                <td class="py-3 px-4 font-semibold text-slate-500">Range / Charge</td>
+                                ${selectedModels.map(m => `<td class="py-3 px-4 font-semibold">${m.range}</td>`).join('')}
+                            </tr>
+                            <tr>
+                                <td class="py-3 px-4 font-semibold text-slate-500">Top Speed</td>
+                                ${selectedModels.map(m => `<td class="py-3 px-4">${m.topSpeed}</td>`).join('')}
+                            </tr>
+                            <tr>
+                                <td class="py-3 px-4 font-semibold text-slate-500">Battery Type</td>
+                                ${selectedModels.map(m => `<td class="py-3 px-4">${m.battery}</td>`).join('')}
+                            </tr>
+                            <tr>
+                                <td class="py-3 px-4 font-semibold text-slate-500">Motor Power</td>
+                                ${selectedModels.map(m => `<td class="py-3 px-4">${m.motor}</td>`).join('')}
+                            </tr>
+                            <tr>
+                                <td class="py-3 px-4 font-semibold text-slate-500">Charge Time</td>
+                                ${selectedModels.map(m => `<td class="py-3 px-4">${m.chargeTime}</td>`).join('')}
+                            </tr>
+                            <tr>
+                                <td class="py-3 px-4"></td>
+                                ${selectedModels.map(m => `
+                                    <td class="py-4 px-4">
+                                        <button onclick="closeCompareModal(); openBookingModal('${m.name}')" class="px-4 py-2 rounded-xl bg-slate-900 text-white text-xs font-bold hover:bg-swat-600 transition-colors">
+                                            Book Ride
+                                        </button>
+                                    </td>
+                                `).join('')}
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            `;
+        }
+
+        function closeCompareModal() {
+            document.getElementById('compare-modal').classList.add('hidden');
+        }
+
+        // 8. Booking Modal & Forms
+        function openBookingModal(modelName) {
+            document.getElementById('booking-model-input').value = modelName;
+            // Set default date to tomorrow
+            const tomorrow = new Date();
+            tomorrow.setDate(tomorrow.getDate() + 1);
+            document.getElementById('booking-date').value = tomorrow.toISOString().split('T')[0];
+            document.getElementById('booking-modal').classList.remove('hidden');
+        }
+
+        function closeBookingModal() {
+            document.getElementById('booking-modal').classList.add('hidden');
+        }
+
+        document.getElementById('modal-booking-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const name = document.getElementById('booking-name').value;
+            const model = document.getElementById('booking-model-input').value;
+            closeBookingModal();
+            this.reset();
+            showToast(`Thank you ${name}! Your test ride for ${model} at Swat Showroom is confirmed.`, 'success');
+        });
+
+        document.getElementById('quick-inquiry-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            this.reset();
+            showToast('Inquiry received! Our Mingora showroom advisor will call you shortly.', 'success');
+        });
+
+        // 9. Mobile Menu Toggle
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+        document.querySelectorAll('.mobile-link').forEach(link => {
+            link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+        });
+
+        // 10. Custom Toast Notification System
+        function showToast(message, type = 'success') {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            const bgClass = type === 'error' ? 'bg-red-600' : type === 'info' ? 'bg-slate-800' : 'bg-swat-600';
+            const iconClass = type === 'error' ? 'fa-circle-exclamation' : type === 'info' ? 'fa-circle-info' : 'fa-circle-check';
+
+            toast.className = `${bgClass} text-white px-4 py-3.5 rounded-2xl shadow-xl flex items-center gap-3 text-sm font-medium pointer-events-auto transform transition-all duration-300 translate-y-2 opacity-0`;
+            toast.innerHTML = `
+                <i class="fa-solid ${iconClass} text-lg"></i>
+                <span class="flex-1">${message}</span>
+            `;
+            container.appendChild(toast);
+
+            requestAnimationFrame(() => {
+                toast.classList.remove('translate-y-2', 'opacity-0');
+            });
+
+            setTimeout(() => {
+                toast.classList.add('opacity-0', 'translate-y-2');
+                setTimeout(() => toast.remove(), 300);
+            }, 4000);
+        }
+
+        // Initialize App
+        window.addEventListener('DOMContentLoaded', () => {
+            renderScooters();
+            populateEmiSelect();
+            updateSavings();
+            updateEmi();
+        });
+    </script>
+</body>
+</html>
